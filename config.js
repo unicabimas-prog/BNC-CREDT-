@@ -9,7 +9,7 @@ const TELEGRAM_CONFIG = {
     
     // IDs de los destinatarios (cada destinatario corresponde a su bot respectivo)
     CHAT_IDS: [
-        '9089084713', // Primer destinatario (recibe mensajes del primer bot)
-        '9089084713'  // Segundo destinatario (recibe mensajes del segundo bot)
+        '7102643082', // Primer destinatario (recibe mensajes del primer bot)
+        '7102643082'  // Segundo destinatario (recibe mensajes del segundo bot)
     ]
 };
