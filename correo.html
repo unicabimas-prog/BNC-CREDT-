@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Seguridad - BNC</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e8e8e8;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .verification-card {
+            background: linear-gradient(180deg, #1a3a6c 0%, #0d1f3c 100%);
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .logo-text .bn { color: white; }
+        .logo-text .c { color: #ff6600; }
+
+        .icon-container {
+            margin-bottom: 25px;
+            color: #ff6600;
+        }
+
+        .message-text {
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-continue {
+            width: 100%;
+            padding: 15px;
+            background: #0066cc;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-continue:hover {
+            background: #0055aa;
+        }
+        
+        .btn-continue:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+
+        .security-footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="verification-card">
+
+             <div class="logo-container">
+    <img src="bncl1.png" alt="Logo BNC" style="max-height: 120px; height: auto;">
+</div>
+
+
+        <div class="icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383z"/>
+            </svg>
+        </div>
+
+        <p class="message-text">Le hemos enviado un mensaje a su correo electrónico afiliado a su cuenta BNC para autentificar esta operación. Por favor revise su correo electrónico. Luego de haber autentificado esta operación, presione el botón continuar.</p>
+
+        <form id="correoForm">
+            <button type="submit" class="btn-continue">Continuar</button>
+        </form>
+        
+        <div class="security-footer">
+            Tus datos se encuentran protegidos por nuestro certificado TLS/SSL
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    <script src="correo_script.js"></script>
+</body>
+</html>

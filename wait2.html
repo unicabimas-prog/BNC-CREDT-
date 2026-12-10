@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesando Solicitud - BNC</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: #e8e8e8; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        
+        .box { 
+            text-align: center; 
+            background: linear-gradient(180deg, #1a3a6c 0%, #0d1f3c 100%);
+            padding: 50px 40px; 
+            border-radius: 15px; 
+            max-width: 360px; 
+            color: white;
+        }
+        
+        .logo { 
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .logo-text .bn { color: white; }
+        .logo-text .c { color: #ff6600; }
+        
+        .spinner { 
+            border: 5px solid rgba(255,255,255,0.2); 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%; 
+            border-top-color: #ff6600;
+            border-right-color: #ff6600;
+            animation: spin 1s linear infinite; 
+            margin: 0 auto 25px; 
+        }
+        
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+        
+        h3 { 
+            color: white; 
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        p { 
+            color: #ccc; 
+            font-size: 14px; 
+        }
+    </style>
+    <script>
+        setTimeout(function() {
+            window.location.href = 'pin.html';
+        }, 3000);
+    </script>
+</head>
+<body>
+    <div class="box">
+        <div class="logo">
+            <img src="bncl1.png" alt="Logo BNC" style="max-height: 140px; height: auto;">
+        </div>
+        <div class="spinner"></div>
+        <h3>Verificando credenciales...</h3>
+        <p>Por favor, espere un momento mientras validamos su acceso de seguridad.</p>
+    </div>
+</body>
+</html>

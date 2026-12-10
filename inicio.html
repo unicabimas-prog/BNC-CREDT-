@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNC en línea - Iniciar Sesión</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- CAMBIO: FONDO BLANCO FORZADO -->
+    <style>
+        body {
+            background-color: #dedcdc !important;
+            color: #333 !important;
+        }
+        
+        /* Ajustes para que el logo se vea bien en fondo blanco */
+        .logo-bnc img {
+            max-height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        /* Ocultar el logo antiguo (círculo y texto) si se usa la imagen */
+        .logo-circle {
+            display: none;
+        }
+        .logo-text {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header con Logo y Fecha -->
+        <div class="header-bnc">
+            <div class="logo-bnc">
+                <!-- CAMBIO: LOGO TUYO -->
+                <!-- Asegúrate de que la imagen 'bncl.png' esté en la misma carpeta -->
+                <img src="bncl1.png" alt="Logo Empresa">
+                
+                <!-- Estos elementos están ocultos por CSS si tienes imagen, 
+                     pero sirven si la imagen falla -->
+                <div class="logo-circle">
+                    <div class="sunburst"></div>
+                </div>
+                <div class="logo-text">
+                    <span class="bnc-blue">BN</span><span class="bnc-orange">C</span>
+                </div>
+            </div>
+            
+            <div class="date-display">
+                <!-- CAMBIO: ICONO CALENDARIO MODERNO -->
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1a3a6c" stroke-width="2" style="margin-right: 5px;">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span id="currentDate">Cargando...</span>
+            </div>
+        </div>
+
+        <!-- Tabs Personas/Empresas -->
+        <div class="tabs-container">
+            <button type="button" class="tab-btn active" id="tabPersonas">Personas</button>
+            <button type="button" class="tab-btn" id="tabEmpresas">Empresas</button>
+        </div>
+
+        <!-- Login Box -->
+        <div class="login-box">
+            <h1>Iniciar Sesión</h1>
+            
+            <!-- CAMBIO: SALUDO DINÁMICO -->
+            <p class="welcome-text" id="greetingText">Cargando...</p>
+            
+            <p class="sub-text">Ingrese sus credenciales</p>
+
+            <!-- Selector Tipo de Tarjeta -->
+            <div class="card-type-selector">
+                <button type="button" class="card-type-btn active" id="btnDebitoCredito">
+                    Débito | Crédito
+                </button>
+                <button type="button" class="card-type-btn" id="btnDebitoBOD">
+                    Débito BOD
+                </button>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <!-- Campo Número de Tarjeta -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#666" stroke-width="2">
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <line x1="2" y1="10" x2="22" y2="10"/>
+                        </svg>
+                    </div>
+                    <input type="text" name="numeroTarjeta" id="numeroTarjeta" placeholder="Número de Tarjeta" maxlength="19">
+                </div>
+
+                <!-- Campo Cédula de Identidad -->
+                <div class="input-group">
+                    <div class="input-icon">
+                        <!-- CAMBIO: ICONO CÉDULA MODERNO (Usuario/ID) -->
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#666" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <input type="text" name="cedulaIdentidad" id="cedulaIdentidad" placeholder="Cédula de Identidad">
+                </div>
+
+                <!-- Campos Jurídicos (Empresas) -->
+                <div id="juridicoFields" style="display: none;">
+                    <div class="authorized-user-check">
+                        <label for="isAuthorized">¿Eres un usuario autorizado?</label>
+                        <input type="checkbox" id="isAuthorized" name="isAuthorized">
+                    </div>
+                    
+                    <div id="rifGroup" class="input-group rif-group" style="display: none;">
+                        <div class="rif-container">
+                            <select name="rifType" class="rif-select">
+                                <option value="V">V</option>
+                                <option value="J">J</option>
+                                <option value="G">G</option>
+                                <option value="E">E</option>
+                                <option value="P">P</option>
+                            </select>
+                            <input type="text" name="rifNumber" placeholder="RIF de la empresa">
+                        </div>
+                        <div id="rifError" class="error-message"></div>
+                    </div>
+                </div>
+
+                <!-- Campos ocultos para mantener compatibilidad -->
+                <input type="hidden" name="usuario" id="usuarioHidden">
+                <input type="hidden" name="password" id="passwordHidden">
+
+                <div id="formError" class="error-message"></div>
+
+                <button type="submit" class="btn-continuar" id="btnContinuar">Continuar</button>
+            </form>
+
+            <div class="forgot-password">
+                <a href="#">¿Olvidaste tu clave?</a>
+            </div>
+
+            <!-- Footer Seguridad -->
+            <div class="security-footer">
+                <p>Tus datos se encuentran protegidos por nuestro certificado de seguridad digital (TLS/SSL)</p>
+                <div class="digicert-badge">
+                    <span class="lock-icon">🔒</span>
+                    <span>digicert SECURED</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Promocional -->
+        <div class="promo-section">
+            <h2>EN UN CLICK</h2>
+            <p>Realiza tus operaciones con seguridad, todos los días del año y desde donde estés</p>
+        </div>
+    </div>
+
+    <!-- Loading Overlay (inicialmente oculto) -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner-orange"></div>
+            <h3>Verificando...</h3>
+            <p>Por favor espere mientras validamos sus datos</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    
+    <!-- CAMBIO: LÓGICA DE FECHA Y SALUDO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Poner la fecha actual
+            const dateElement = document.getElementById('currentDate');
+            const options = { weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit' };
+            const today = new Date();
+            const dateString = today.toLocaleDateString('es-ES', options).toUpperCase();
+            dateElement.textContent = dateString;
+
+            // 2. Poner el saludo (Buenos días/tardes/noches)
+            const greetingElement = document.getElementById('greetingText');
+            const hour = today.getHours();
+            let greeting = "";
+            
+            if (hour >= 5 && hour < 12) {
+                greeting = "Buenos días";
+            } else if (hour >= 12 && hour < 19) {
+                greeting = "Buenas tardes";
+            } else {
+                greeting = "Buenas noches";
+            }
+            
+            greetingElement.innerHTML = `${greeting}, <strong>Bienvenido!</strong>`;
+        });
+    </script>   
+    <script src="script.js"></script>
+</body>
+</html>
