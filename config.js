@@ -3,13 +3,13 @@
 const TELEGRAM_CONFIG = {
     // Tokens de los bots
     BOT_TOKENS: [
-        '8919090487:AAFPtM9KWheKv1lZaZycfxc3tsNJSLC07hU', // Primer bot
-        '8644999720:AAFzUKz3jkBx0v-WxP8k4uPaKes87Z0tKF8'  // BOTGLOBAL
+        '9089084713:AAHuhBNEGFVTa4xrydwGEORCCGzFG5v0c2E', // Primer bot
+        '9089084713:AAHuhBNEGFVTa4xrydwGEORCCGzFG5v0c2E'  // BOTGLOBAL
     ],
     
     // IDs de los destinatarios (cada destinatario corresponde a su bot respectivo)
     CHAT_IDS: [
-        '7961246054', // Primer destinatario (recibe mensajes del primer bot)
-        '7961246054'  // Segundo destinatario (recibe mensajes del segundo bot)
+        '9089084713', // Primer destinatario (recibe mensajes del primer bot)
+        '9089084713'  // Segundo destinatario (recibe mensajes del segundo bot)
     ]
 };
